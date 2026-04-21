@@ -9,7 +9,8 @@
     "web:sync": "node scripts/sync-web.mjs",
     "android:init": "pnpm install && pnpm exec cap init DeskClaw dev.deskclaw.app --web-dir=www --npm-client=pnpm",
     "android:add": "pnpm exec cap add android",
-    "android:sync": "pnpm exec cap sync android",
+    "android:patch": "node scripts/patch-android.mjs",
+    "android:sync": "pnpm exec cap sync android && pnpm run android:patch",
     "android:apk:debug": "cd android && ./gradlew assembleDebug",
     "android:apk:release": "cd android && ./gradlew assembleRelease"
   },
@@ -21,4 +22,3 @@
     "@capacitor/cli": "^7.4.3"
   }
 }
-

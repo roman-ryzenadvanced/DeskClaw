@@ -73,3 +73,18 @@ package-lock.json
 # Generated extension bridges (created by scripts/generate-ext-bridge.mjs)
 electron/extensions/_ext-bridge.generated.ts
 src/extensions/_ext-bridge.generated.ts
+
+# Allow committing release binaries when explicitly staged under artifacts/releases/.
+!artifacts/
+artifacts/**
+!artifacts/releases/
+!artifacts/releases/**
+!artifacts/releases/**/*.exe
+!artifacts/releases/**/*.msi
+!artifacts/releases/**/*.zip
+!artifacts/releases/**/*.yml
+!artifacts/releases/**/*.blockmap
+!artifacts/releases/**/*.dmg
+!artifacts/releases/**/*.AppImage
+!artifacts/releases/**/*.deb
+!artifacts/releases/**/*.rpm

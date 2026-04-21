@@ -60,6 +60,8 @@
         "package:mac": "pnpm run package && electron-builder --mac --publish never",
         "package:mac:local": "SKIP_PREINSTALLED_SKILLS=1 pnpm run package && electron-builder --mac --publish never",
         "package:win": "pnpm run prep:win-binaries && pnpm run package && electron-builder --win --publish never",
+        "stage:artifacts:win": "node scripts/stage-release-artifacts.mjs --platform=win",
+        "package:win:artifacts": "pnpm run package:win && pnpm run stage:artifacts:win",
         "package:linux": "pnpm run package && electron-builder --linux --publish never",
         "release": "pnpm run uv:download && pnpm run package && electron-builder --publish always",
         "version": "node scripts/assert-release-version.mjs",

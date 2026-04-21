@@ -18,6 +18,7 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Select } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { useSettingsStore } from '@/stores/settings';
 import { useGatewayStore } from '@/stores/gateway';
@@ -57,6 +58,8 @@ export function Settings() {
     setLaunchAtStartup,
     gatewayAutoStart,
     setGatewayAutoStart,
+    gatewayBackend,
+    setGatewayBackend,
     proxyEnabled,
     proxyServer,
     proxyHttpServer,
@@ -625,6 +628,24 @@ export function Settings() {
                   checked={gatewayAutoStart}
                   onCheckedChange={setGatewayAutoStart}
                 />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <Label className="text-[15px] font-medium text-foreground">Backend</Label>
+                  <p className="text-[13px] text-muted-foreground mt-1">
+                    OpenClaw is the built-in gateway. Hermes requires WSL2 on Windows.
+                  </p>
+                </div>
+                <div className="w-full sm:w-56">
+                  <Select
+                    value={gatewayBackend}
+                    onChange={(event) => setGatewayBackend(event.target.value as 'openclaw' | 'hermes')}
+                  >
+                    <option value="openclaw">OpenClaw</option>
+                    <option value="hermes">Hermes</option>
+                  </Select>
+                </div>
               </div>
 
 

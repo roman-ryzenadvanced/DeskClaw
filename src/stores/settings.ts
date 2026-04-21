@@ -10,6 +10,7 @@ import { resolveSupportedLanguage } from '../../shared/language';
 
 type Theme = 'light' | 'dark' | 'system';
 type UpdateChannel = 'stable' | 'beta' | 'dev';
+type GatewayBackend = 'openclaw' | 'hermes';
 
 interface SettingsState {
   // General
@@ -22,6 +23,7 @@ interface SettingsState {
   // Gateway
   gatewayAutoStart: boolean;
   gatewayPort: number;
+  gatewayBackend: GatewayBackend;
   proxyEnabled: boolean;
   proxyServer: string;
   proxyHttpServer: string;
@@ -50,6 +52,7 @@ interface SettingsState {
   setTelemetryEnabled: (value: boolean) => void;
   setGatewayAutoStart: (value: boolean) => void;
   setGatewayPort: (port: number) => void;
+  setGatewayBackend: (value: GatewayBackend) => void;
   setProxyEnabled: (value: boolean) => void;
   setProxyServer: (value: string) => void;
   setProxyHttpServer: (value: string) => void;
@@ -73,6 +76,7 @@ const defaultSettings = {
   telemetryEnabled: true,
   gatewayAutoStart: true,
   gatewayPort: 18789,
+  gatewayBackend: 'openclaw' as GatewayBackend,
   proxyEnabled: false,
   proxyServer: '',
   proxyHttpServer: '',
@@ -155,6 +159,13 @@ export const useSettingsStore = create<SettingsState>()(
         void hostApiFetch('/api/settings/gatewayPort', {
           method: 'PUT',
           body: JSON.stringify({ value: gatewayPort }),
+        }).catch(() => { });
+      },
+      setGatewayBackend: (gatewayBackend) => {
+        set({ gatewayBackend });
+        void hostApiFetch('/api/settings/gatewayBackend', {
+          method: 'PUT',
+          body: JSON.stringify({ value: gatewayBackend }),
         }).catch(() => { });
       },
       setProxyEnabled: (proxyEnabled) => set({ proxyEnabled }),

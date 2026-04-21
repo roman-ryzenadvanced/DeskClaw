@@ -97,6 +97,8 @@ artifacts/**
 installers/**
 !installers/android/
 !installers/android/**
+!installers/win/
+!installers/win/**
 !installers/**/*.exe
 !installers/**/*.apk
 !installers/**/*.aab

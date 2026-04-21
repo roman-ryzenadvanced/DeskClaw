@@ -6,6 +6,7 @@ import { extensionRegistry } from '../extensions/registry';
 import type { HostApiContext } from './context';
 import { handleAppRoutes } from './routes/app';
 import { handleGatewayRoutes } from './routes/gateway';
+import { handleHermesRoutes } from './routes/hermes';
 import { handleSettingsRoutes } from './routes/settings';
 import { handleProviderRoutes } from './routes/providers';
 import { handleAgentRoutes } from './routes/agents';
@@ -29,6 +30,7 @@ type RouteHandler = (
 const coreRouteHandlers: RouteHandler[] = [
   handleAppRoutes,
   handleGatewayRoutes,
+  handleHermesRoutes,
   handleSettingsRoutes,
   handleProviderRoutes,
   handleAgentRoutes,

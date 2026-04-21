@@ -1,0 +1,28 @@
+{
+  "platform": "win",
+  "sourceDir": "release",
+  "destDir": "artifacts/releases/win",
+  "files": [
+    {
+      "name": "builder-debug.yml",
+      "size": 6214
+    },
+    {
+      "name": "DeskClaw-Portable-0.3.10-win-x64.exe",
+      "size": 262072458
+    },
+    {
+      "name": "DeskClaw-Setup-0.3.10-win-x64.exe",
+      "size": 262356948
+    },
+    {
+      "name": "DeskClaw-Setup-0.3.10-win-x64.exe.blockmap",
+      "size": 270875
+    },
+    {
+      "name": "latest.yml",
+      "size": 364
+    }
+  ],
+  "createdAt": "2026-04-21T15:42:04.871Z"
+}

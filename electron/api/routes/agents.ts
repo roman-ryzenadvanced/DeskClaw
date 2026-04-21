@@ -8,6 +8,7 @@ import {
   removeAgentWorkspaceDirectory,
   resolveAccountIdForAgent,
   updateAgentModel,
+  updateDefaultModel,
   updateAgentName,
 } from '../../utils/agent-config';
 import { deleteChannelAccountConfig } from '../../utils/channel-config';
@@ -128,6 +129,23 @@ export async function handleAgentRoutes(
         console.warn('[agents] Failed to sync provider auth after agent creation:', err);
       });
       scheduleGatewayReload(ctx, 'create-agent');
+      sendJson(res, 200, { success: true, ...snapshot });
+    } catch (error) {
+      sendJson(res, 500, { success: false, error: String(error) });
+    }
+    return true;
+  }
+
+  if (url.pathname === '/api/agents/default-model' && req.method === 'PUT') {
+    try {
+      const body = await parseJsonBody<{ modelRef?: string | null }>(req);
+      const snapshot = await updateDefaultModel(body.modelRef ?? null);
+      try {
+        await syncAllProviderAuthToRuntime();
+      } catch (syncError) {
+        console.warn('[agents] Failed to sync runtime after updating default model:', syncError);
+      }
+      scheduleGatewayReload(ctx, 'update-default-model');
       sendJson(res, 200, { success: true, ...snapshot });
     } catch (error) {
       sendJson(res, 500, { success: false, error: String(error) });

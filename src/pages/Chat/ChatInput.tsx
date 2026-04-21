@@ -87,6 +87,7 @@ function readFileAsBase64(file: globalThis.File): Promise<string> {
 export function ChatInput({ onSend, onStop, disabled = false, sending = false, isEmpty = false }: ChatInputProps) {
   const { t } = useTranslation('chat');
   const [input, setInput] = useState('');
+  const [vibeMode, setVibeMode] = useState<string>('');
   const [attachments, setAttachments] = useState<FileAttachment[]>([]);
   const [targetAgentId, setTargetAgentId] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -109,6 +110,31 @@ export function ChatInput({ onSend, onStop, disabled = false, sending = false, i
     [agents, targetAgentId],
   );
   const showAgentPicker = mentionableAgents.length > 0;
+  const vibePresets = useMemo(
+    () => [
+      {
+        key: 'plan',
+        label: 'Plan',
+        text: 'Mode: Plan.\nAsk missing questions first. Then propose a step-by-step plan and a short checklist. Wait for confirmation before implementing.',
+      },
+      {
+        key: 'build',
+        label: 'Build',
+        text: 'Mode: Build.\nImplement the requested change. Keep it minimal, production-grade, and include verification steps.',
+      },
+      {
+        key: 'debug',
+        label: 'Debug',
+        text: 'Mode: Debug.\nList hypotheses, propose the smallest reproduction, add instrumentation, then fix the root cause.',
+      },
+      {
+        key: 'review',
+        label: 'Review',
+        text: 'Mode: Review.\nReview for correctness, security, and edge cases. Propose concrete fixes.',
+      },
+    ],
+    [],
+  );
 
   // Auto-resize textarea
   useEffect(() => {
@@ -293,7 +319,11 @@ export function ChatInput({ onSend, onStop, disabled = false, sending = false, i
     const readyAttachments = attachments.filter(a => a.status === 'ready');
     // Capture values before clearing — clear input immediately for snappy UX,
     // but keep attachments available for the async send
-    const textToSend = input.trim();
+    let textToSend = input.trim();
+    const preset = vibeMode ? vibePresets.find((p) => p.key === vibeMode) : null;
+    if (preset) {
+      textToSend = textToSend ? `${preset.text}\n\n---\n\n${textToSend}` : preset.text;
+    }
     const attachmentsToSend = readyAttachments.length > 0 ? readyAttachments : undefined;
     console.log(`[handleSend] text="${textToSend.substring(0, 50)}", attachments=${attachments.length}, ready=${readyAttachments.length}, sending=${!!attachmentsToSend}`);
     if (attachmentsToSend) {
@@ -310,7 +340,7 @@ export function ChatInput({ onSend, onStop, disabled = false, sending = false, i
     onSend(textToSend, attachmentsToSend, targetAgentId);
     setTargetAgentId(null);
     setPickerOpen(false);
-  }, [input, attachments, canSend, onSend, targetAgentId]);
+  }, [input, attachments, canSend, onSend, targetAgentId, vibeMode, vibePresets]);
 
   const handleStop = useCallback(() => {
     if (!canStop) return;
@@ -420,6 +450,40 @@ export function ChatInput({ onSend, onStop, disabled = false, sending = false, i
                 <span>{t('composer.targetChip', { agent: selectedTarget.name })}</span>
                 <X className="h-3 w-3 text-muted-foreground" />
               </button>
+            </div>
+          )}
+
+          {!disabled && (
+            <div className="flex flex-wrap gap-1 pb-1.5">
+              <button
+                type="button"
+                className={cn(
+                  'rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors',
+                  vibeMode === ''
+                    ? 'border-primary/30 bg-primary/10 text-primary'
+                    : 'border-black/10 bg-black/[0.03] text-muted-foreground hover:bg-black/5 hover:text-foreground dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]'
+                )}
+                onClick={() => setVibeMode('')}
+                disabled={sending}
+              >
+                Normal
+              </button>
+              {vibePresets.map((preset) => (
+                <button
+                  key={preset.key}
+                  type="button"
+                  className={cn(
+                    'rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors',
+                    vibeMode === preset.key
+                      ? 'border-primary/30 bg-primary/10 text-primary'
+                      : 'border-black/10 bg-black/[0.03] text-muted-foreground hover:bg-black/5 hover:text-foreground dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]'
+                  )}
+                  onClick={() => setVibeMode(preset.key)}
+                  disabled={sending}
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
           )}
 

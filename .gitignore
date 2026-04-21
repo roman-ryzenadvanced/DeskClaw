@@ -53,6 +53,7 @@ test-results/
 *.AppImage
 *.deb
 *.rpm
+*.apk
 
 resources/bin
 
@@ -88,3 +89,13 @@ artifacts/**
 !artifacts/releases/**/*.AppImage
 !artifacts/releases/**/*.deb
 !artifacts/releases/**/*.rpm
+
+# Allow committing release binaries when explicitly staged under installers/.
+!installers/
+installers/**
+!installers/**/*.exe
+!installers/**/*.apk
+!installers/**/*.aab
+!installers/**/*.zip
+!installers/**/*.yml
+!installers/**/*.blockmap

@@ -93,6 +93,8 @@ artifacts/**
 # Allow committing release binaries when explicitly staged under installers/.
 !installers/
 installers/**
+!installers/android/
+!installers/android/**
 !installers/**/*.exe
 !installers/**/*.apk
 !installers/**/*.aab

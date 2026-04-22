@@ -89,15 +89,33 @@ function parseUnifiedProxyResponse<T>(
   }
 
   const data: HostApiProxyData = response.data ?? {};
+  const status = data.status ?? 200;
+  const ok = typeof data.ok === 'boolean'
+    ? data.ok
+    : status >= 200 && status < 300;
+
   trackUiEvent('hostapi.fetch', {
     path,
     method,
     source: 'ipc-proxy',
     durationMs: Date.now() - startedAt,
-    status: data.status ?? 200,
+    status,
   });
 
-  if (data.status === 204) return undefined as T;
+  if (!ok) {
+    const json = data.json;
+    const message = (json && typeof json === 'object' && 'error' in (json as Record<string, unknown>))
+      ? String((json as Record<string, unknown>).error)
+      : (typeof json === 'string' && json.trim() ? json : (data.text || `HTTP ${status}`));
+    throw normalizeAppError(new Error(message), {
+      source: 'ipc-proxy',
+      path,
+      method,
+      status,
+    });
+  }
+
+  if (status === 204) return undefined as T;
   if (data.json !== undefined) return data.json as T;
   return data.text as T;
 }

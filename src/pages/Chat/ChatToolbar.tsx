@@ -77,13 +77,13 @@ export function ChatToolbar() {
 
   const providerVendorById = useMemo(() => {
     const map = new Map<string, ProviderVendorInfo>();
-    for (const v of providerVendors) map.set(v.id, v);
+    for (const v of (Array.isArray(providerVendors) ? providerVendors : [])) map.set(v.id, v);
     return map;
   }, [providerVendors]);
 
   const providerStatusById = useMemo(() => {
     const map = new Map<string, ProviderWithKeyInfo>();
-    for (const s of providerStatuses) map.set(s.id, s);
+    for (const s of (Array.isArray(providerStatuses) ? providerStatuses : [])) map.set(s.id, s);
     return map;
   }, [providerStatuses]);
 

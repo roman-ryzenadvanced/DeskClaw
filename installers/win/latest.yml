@@ -1,8 +1,7 @@
 version: 0.3.10
 files:
   - url: DeskClaw-Setup-0.3.10-win-x64.exe
-    sha512: n/oTpeBiYi9LEE0NipHtJqqL+zFQYutjNz2XjgeeTTsj4oaNxHn8SGry29uZdTejJKsAXAjh5rQm6F9FxCw61w==
-    size: 262356948
+    sha512: 7v/g1OLI46WJrBbKKvOn5Afj/MY/6r62YCMKo0IC3Zl0rjpMKHWUhuNbpYZ4ZNFeK14OxAEAe4I5kZ6QG69ggg==
 path: DeskClaw-Setup-0.3.10-win-x64.exe
-sha512: n/oTpeBiYi9LEE0NipHtJqqL+zFQYutjNz2XjgeeTTsj4oaNxHn8SGry29uZdTejJKsAXAjh5rQm6F9FxCw61w==
-releaseDate: '2026-04-21T15:42:03.769Z'
+sha512: 7v/g1OLI46WJrBbKKvOn5Afj/MY/6r62YCMKo0IC3Zl0rjpMKHWUhuNbpYZ4ZNFeK14OxAEAe4I5kZ6QG69ggg==
+releaseDate: '2026-04-22T04:10:35.405Z'
